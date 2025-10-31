@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Justice for Yu Menglong & Qiao Renliang</title>
+    <meta name="description" content="A digital memorial and investigative archive for Yu Menglong (2025) and Qiao Renliang (2016) — exposing patterns of elite impunity in China. Deep dive into dark web leaks, injuries, SOS signals, and more." />
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Inter:wght@300;500&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        midnight: '#0f172a',
+                        slate: '#1e293b',
+                        pearl: '#f8fafc',
+                        gold: '#fbbf24',
+                        crimson: '#dc2626',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .glow {
+            text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .evidence-blur {
+            filter: blur(4px);
+            transition: filter 0.3s;
+        }
+        .evidence-blur:hover {
+            filter: blur(0);
+        }
+        .suspects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .suspect-card {
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid #dc2626;
+            border-radius: 0.5rem;
+            padding: 1rem;
+        }
+        .violence-table, .injuries-table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.875rem;
+        }
+        .violence-table th, .violence-table td,
+        .injuries-table th, .injuries-table td {
+            border: 1px solid #fbbf24;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        .sos-section {
+            background: linear-gradient(to right, #fbbf24, #dc2626);
+            color: white;
+        }
+        .darkweb-section {
+            background: rgba(15, 23, 42, 0.9);
+            color: #f8fafc;
+        }
+        /* Subtitle Styling */
+        .subtitle-track {
+            position: absolute;
+            bottom: 10%;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            background: rgba(0,0,0,0.7);
+            padding: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .subtitle-track::before {
+            content: attr(data-subtitle);
+        }
+        /* Suspects Table */
+        .suspects-table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.875rem;
+        }
+        .suspects-table th, .suspects-table td {
+            border: 1px solid #fbbf24;
+            padding: 0.5rem;
+            text-align: left;
+        }
+        .suspects-table th {
+            background: #dc2626;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-pearl text-slate font-sans leading-relaxed">
+
+    <!-- Hero Section -->
+    <section class="parallax min-h-screen flex items-center justify-center text-center bg-gradient-to-b from-midnight to-slate text-pearl" style="background-image: url('https://images.unsplash.com/photo-1506784365847-bbad939e9335?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+        <div class="bg-midnight bg-opacity-80 p-10 rounded-lg max-w-4xl mx-4">
+            <h1 class="text-5xl md:text-7xl font-serif mb-4 glow">Justice for Yu Menglong</h1>
+            <p class="text-xl md:text-2xl mb-6">1988–2025 | Actor, Singer, Truth-Seeker</p>
+            <p class="text-lg italic mb-8">"They blocked the door. They may kill me." — Final text, 5:10 AM, Sep 11</p>
+            <div class="flex justify-center space-x-4">
+                <a href="#timeline" class="bg-gold text-midnight px-6 py-3 rounded-full font-medium hover:bg-yellow-400 transition">View Timeline</a>
+                <a href="https://secure.avaaz.org/campaign/en/justice_for_yu_menglong/" target="_blank" class="border border-pearl px-6 py-3 rounded-full hover:bg-pearl hover:text-midnight transition">Sign Petition (580K+)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 bg-slate text-pearl shadow-lg z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h2 class="text-xl font-serif">Truth Archive</h2>
+            <div class="space-x-6 hidden md:flex">
+                <a href="#timeline" class="hover:text-gold transition">Timeline</a>
+                <a href="#suspects" class="hover:text-gold transition">Suspects</a>
+                <a href="#darkweb" class="hover:text-gold transition">Dark Web Leaks</a>
+                <a href="#injuries" class="hover:text-gold transition">Injuries Deep Dive</a>
+                <a href="#sos" class="hover:text-gold transition">SOS Signals</a>
+                <a href="#evidence" class="hover:text-gold transition">Evidence</a>
+                <a href="#parallels" class="hover:text-gold transition">Qiao Parallels</a>
+                <a href="#violence" class="hover:text-gold transition">Violence Claims</a>
+                <a href="#petition" class="hover:text-gold transition">Take Action</a>
+            </div>
+            <button class="md:hidden" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-slate px-4 py-2 space-y-2">
+            <a href="#timeline" class="block hover:text-gold">Timeline</a>
+            <a href="#suspects" class="block hover:text-gold">Suspects</a>
+            <a href="#darkweb" class="block hover:text-gold">Dark Web Leaks</a>
+            <a href="#injuries" class="block hover:text-gold">Injuries Deep Dive</a>
+            <a href="#sos" class="block hover:text-gold">SOS Signals</a>
+            <a href="#evidence" class="block hover:text-gold">Evidence</a>
+            <a href="#parallels" class="block hover:text-gold">Qiao Parallels</a>
+            <a href="#violence" class="block hover:text-gold">Violence Claims</a>
+            <a href="#petition" class="block hover:text-gold">Take Action</a>
+        </div>
+    </nav>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="py-20 bg-pearl">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl font-serif text-center mb-12 text-midnight">Timeline of Events</h2>
+            <div class="space-y-8">
+                <!-- Aug 13–27 -->
+                <div class="fade-in bg-white p-6 rounded-lg shadow-md border-l-4 border-crimson">
+                    <h3 class="text-xl font-semibold text-crimson">Aug 13–27, 2025</h3>
+                    <p class="mt-2">Yu vanishes after filming. Held in Ji Guangguang’s apt (Building 18). 17 blocked hospitalizations. Bruises visible in leaked Aug 29 Weibo photo.</p>
+                </div>
+                <!-- Sep 6–10 -->
+                <div class="fade-in bg-white p-6 rounded-lg shadow-md border-l-4 border-gold">
+                    <h3 class="text-xl font-semibold text-gold">Sep 6–10, 2025</h3>
+                    <p class="mt-2">"Investment party" with 17 elites. Torture-themed art exhibit. Fan Shiqi lures Yu. Wang Yucen posts ominous poem.</p>
+                </div>
+                <!-- Sep 11 -->
+                <div class="fade-in bg-white p-6 rounded-lg shadow-md border-l-4 border-crimson">
+                    <h3 class="text-xl font-semibold text-crimson">Sep 11, 2025 — The Final Hours</h3>
+                    <ul class="mt-2 space-y-1 text-sm">
+                        <li><strong>3:12 AM</strong>: Call to cousin — "They want me to drink."</li>
+                        <li><strong>5:00 AM</strong>: Neighbor audio — "Don’t touch me!"</li>
+                        <li><strong>5:10 AM</strong>: Text — "Someone blocking the door 😱😱"</li>
+                        <li><strong>5:50 AM</strong>: Body found below 4th floor. Mosquito net pried open.</li>
+                    </ul>
+                </div>
+                <!-- Oct Updates -->
+                <div class="fade-in bg-white p-6 rounded-lg shadow-md border-l-4 border-midnight">
+                    <h3 class="text-xl font-semibold text-midnight">Oct 2025 — Leaks & Resistance</h3>
+                    <p class="mt-2">Autopsy PDF, dark web video ($100K/view), mother vanishes, suspects to 41, 635K petition signatures, global LED protests. New: Kan Xin as "spy," Qihao Museum basement ties.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Suspects Section (Expanded with 41 Details in Table) -->
+    <section id="suspects" class="py-20 bg-slate text-pearl">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl font-serif text-center mb-12">Suspects: Full 41 Profiles — Detailed & Expanded</h2>
+            <p class="text-center mb-8 text-lg">Complete list of 41 suspects, including core individuals and group entities (e.g., staff, heirs). Details from X leaks, Vision Times, self-media. Each with role, evidence, connections. Unverified—demand investigation.</p>
+            <div class="overflow-x-auto">
+                <table class="suspects-table bg-white shadow-md rounded-lg">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name/Group</th>
+                            <th>Role</th>
+                            <th>Evidence</th>
+                            <th>Connections</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Ji Guangguang (Li Ming)</td>
+                            <td>Apt owner; elite fixer</td>
+                            <td>Building 18 torture site; dark web livestream host; arms trafficking via family bloodlines</td>
+                            <td>Xi Tao (exhibit), Du Qiang (manager), Tianyu Media ($20B laundering)</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>2</td>
+                            <td>Fan Shiqi</td>
+                            <td>Lurer/betrayer; actress</td>
+                            <td>"Vomit it out!" audio (99.57% match); parking lot drag video; *Love's Ambition* cast cut</td>
+                            <td>Song Yiren (filmer), Cheng Qingsong (producer), Zhao Lusi (boycotted)</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Kan Xin (Rumored GF)</td>
+                            <td>Spy/monitor</td>
+                            <td>Photos with Xin Qi; betrayal texts leaked; monitored Yu's phone</td>
+                            <td>Xin Qi (CCP heir), Du Qiang (agent), Qiao parallels (GF)</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>4</td>
+                            <td>Song Yiren</td>
+                            <td>Filmer/stager</td>
+                            <td>Hacked phone ($100K dark web vid); 3rd floor staging; fled abroad</td>
+                            <td>Fan Shiqi (lurer), Wang Yucen (poet), EE-Media (Qiao)</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>Du Qiang (Agent)</td>
+                            <td>"Demonic" manager</td>
+                            <td>Fled Taiwan; beat Yu/Qiao; Tianjin Shenlan Co. (shell)</td>
+                            <td>Tianyu/EE-Media, Ji Guangguang (apt), 9 deaths</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>6</td>
+                            <td>Cheng Qingsong</td>
+                            <td>Producer/enforcer</td>
+                            <td>Blood on shoes Weibo; "Delicious" posts on death days</td>
+                            <td>Fan Shiqi (*Love's Ambition*), hidden rules</td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>Wang Yucen</td>
+                            <td>Betrayer/poet</td>
+                            <td>Ominous poem; "adopted" dog Huotui (killed); Tianjin IP</td>
+                            <td>Song Yiren (filmer), Qihao Museum (basement)</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>8</td>
+                            <td>Xi Tao</td>
+                            <td>Exhibit organizer; ritualist</td>
+                            <td>"Puppets and Flesh" theme; Kunlun ritual ties</td>
+                            <td>Ji Guangguang (family), CCP heirs</td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>Fang Li</td>
+                            <td>Producer; cover-up</td>
+                            <td>Oct 25 film backlash; defamation suits; shell companies</td>
+                            <td>Tianyu Media, Du Qiang (agent)</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>10</td>
+                            <td>Yuan Saijiang & Twins (Yuan Ziwen/Zihao)</td>
+                            <td>Fan admins; insiders</td>
+                            <td>Qihao basement; "stability" propaganda</td>
+                            <td>Wang Yucen (poet), fan infiltration</td>
+                        </tr>
+                        <tr>
+                            <td>11</td>
+                            <td>Bvlgari Hotel Staff (Group)</td>
+                            <td>Cleanup crew</td>
+                            <td>Surgery site blood on doors; post-fall transport</td>
+                            <td>Private hospital, Song Yiren</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>12</td>
+                            <td>Qihao Museum Owners (CCP-Linked)</td>
+                            <td>Detention facility</td>
+                            <td>Basement torture; "human tissue" exhibits</td>
+                            <td>Xi Tao, Yuan Saijiang</td>
+                        </tr>
+                        <tr>
+                            <td>13</td>
+                            <td>Xin Qi (Cai Qi's Son)</td>
+                            <td>CCP heir; orchestrator</td>
+                            <td>Spy network via Kan Xin; military fund ties</td>
+                            <td>Kan Xin (spy), Tianyu laundering</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>14</td>
+                            <td>Liu (Manager)</td>
+                            <td>Co-manager; enforcer</td>
+                            <td>Present at apt; blocked hospitalizations; fled with Du Qiang</td>
+                            <td>Du Qiang, Tianyu Media</td>
+                        </tr>
+                        <tr>
+                            <td>15</td>
+                            <td>Yang Lanlan (Xi's Alleged Daughter)</td>
+                            <td>Laundering conduit</td>
+                            <td>USB evidence of $20B transfers to Australia</td>
+                            <td>Xin Qi, CCP inner circle</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>16</td>
+                            <td>Zhao Lusi (Actress)</td>
+                            <td>Indirect; project boycotter</td>
+                            <td>*Love's Ambition* cast reductions; public boycott</td>
+                            <td>Fan Shiqi, Fang Li</td>
+                        </tr>
+                        <tr>
+                            <td>17</td>
+                            <td>Tianjin Shenlan Co. Execs (Group)</td>
+                            <td>Shell company operators</td>
+                            <td>Money laundering hub; trademarks tied to Tianyu</td>
+                            <td>Du Qiang, Fang Li</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>18</td>
+                            <td>Beijing Shengtang Forensic Staff (Group)</td>
+                            <td>Autopsy cover-up</td>
+                            <td>Rushed report; no independent access</td>
+                            <td>CCP officials, Ji Guangguang</td>
+                        </tr>
+                        <tr>
+                            <td>19</td>
+                            <td>798 Art District Curators (Group)</td>
+                            <td>Ritual exhibit hosts</td>
+                            <td>"Puppets and Flesh" deleted; bloodied items</td>
+                            <td>Xi Tao, Qihao Museum</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>20</td>
+                            <td>Chaoyang Police Officers (Group)</td>
+                            <td>Case closers</td>
+                            <td><12h ruling; no foul play; evidence suppression</td>
+                            <td>Xin Qi, CCP heirs</td>
+                        </tr>
+                        <tr>
+                            <td>21</td>
+                            <td>Private Hospital Surgeons (Group)</td>
+                            <td>Torture medics</td>
+                            <td>Abdomen cut for USB; injection traces</td>
+                            <td>Bvlgari Staff, Song Yiren</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>22</td>
+                            <td>EE-Media Execs (Group)</td>
+                            <td>Agency enablers</td>
+                            <td>Quiet dissolution; Qiao ties; hidden rules</td>
+                            <td>Du Qiang, Tianyu Media</td>
+                        </tr>
+                        <tr>
+                            <td>23</td>
+                            <td>Mango Super Media Shareholders (Group)</td>
+                            <td>Financial backers</td>
+                            <td>Stock crash (-28.9%); $7.67B loss; military funds</td>
+                            <td>Yang Lanlan, Xin Qi</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>24</td>
+                            <td>Kunlun Ritual Participants (Group)</td>
+                            <td>Occult circle</td>
+                            <td>Birthday substitute claims; ritual sacrifice rumors</td>
+                            <td>Xi Tao, CCP elites</td>
+                        </tr>
+                        <tr>
+                            <td>25</td>
+                            <td>Neighbor Witnesses (Group)</td>
+                            <td>Audio providers</td>
+                            <td>Struggle sounds; "Don't touch me!" leak; threatened</td>
+                            <td>Building 18, Song Yiren</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>26</td>
+                            <td>Cousin & Family (Indirect)</td>
+                            <td>Testifiers</td>
+                            <td>Final texts/calls; mother vanished; threats</td>
+                            <td>Yu's inner circle, police</td>
+                        </tr>
+                        <tr>
+                            <td>27</td>
+                            <td>Indonesian Doctor Relative</td>
+                            <td>Whistleblower</td>
+                            <td>"Beaten, not fallen" claim; autopsy insights</td>
+                            <td>Beijing hospital, Shengtang Forensic</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>28</td>
+                            <td>Dark Web Vid Buyers (Group)</td>
+                            <td>Distributors</td>
+                            <td>$100K/view sales; leak amplification</td>
+                            <td>Song Yiren, hackers</td>
+                        </tr>
+                        <tr>
+                            <td>29</td>
+                            <td>Taiwan Lawyer Yan Ruicheng</td>
+                            <td>Legal critic</td>
+                            <td>"Impossible 12h closure" statement</td>
+                            <td>Overseas dissidents, family</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>30</td>
+                            <td>Amnesty International Reps (Indirect)</td>
+                            <td>Advocates</td>
+                            <td>Probe calls; human rights reports</td>
+                            <td>Global movement, petitions</td>
+                        </tr>
+                        <tr>
+                            <td>31</td>
+                            <td>Netflix Execs (Indirect)</td>
+                            <td>Censors</td>
+                            <td>*Eternal Love* erasure; project freezes</td>
+                            <td>CCP pressure, Tianyu</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>32</td>
+                            <td>Weibo Censors (Group)</td>
+                            <td>Suppressors</td>
+                            <td>Keyword blocks; rumor deletions</td>
+                            <td>CCP "Clean Internet 2025"</td>
+                        </tr>
+                        <tr>
+                            <td>33</td>
+                            <td>X Sleuths (@moon_ki95 Group)</td>
+                            <td>Investigators</td>
+                            <td>Leaks compilation; 1.2M posts</td>
+                            <td>Global fans, Vision Times</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>34</td>
+                            <td>Australian Fund Receivers (Group)</td>
+                            <td>Laundering endpoints</td>
+                            <td>$20B transfers via USB evidence</td>
+                            <td>Yang Lanlan, Tianyu</td>
+                        </tr>
+                        <tr>
+                            <td>35</td>
+                            <td>Military Arms Dealers (Group)</td>
+                            <td>Fund sources</td>
+                            <td>CCP military funds diverted</td>
+                            <td>Xin Qi, Ji Guangguang</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>36</td>
+                            <td>Jietai Temple Personnel (Group)</td>
+                            <td>Witnesses</td>
+                            <td>Final photo anomaly; unidentified people</td>
+                            <td>Ritual circle, Xi Tao</td>
+                        </tr>
+                        <tr>
+                            <td>37</td>
+                            <td>Indonesian Hospital Staff (Group)</td>
+                            <td>Medical insiders</td>
+                            <td>Body condition leaks; "broken ears/nose"</td>
+                            <td>Beijing Shengtang, doctor relative</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>38</td>
+                            <td>Taiwanese Medium (Sun Derong)</td>
+                            <td>Spirit communicator</td>
+                            <td>"Awaken to truth" visit; threats received</td>
+                            <td>Family, ritual rumors</td>
+                        </tr>
+                        <tr>
+                            <td>39</td>
+                            <td>CCP Princelings (Group)</td>
+                            <td>High-level protectors</td>
+                            <td>Grandchildren involvement; cover-up orders</td>
+                            <td>Xin Qi, Yang Lanlan</td>
+                        </tr>
+                        <tr class="bg-gray-50">
+                            <td>40</td>
+                            <td>Self-Media Bloggers (Group)</td>
+                            <td>Rumor spreaders</td>
+                            <td>Suppressed posts; ritual/fringe theories</td>
+                            <td>Overseas dissidents, X sleuths</td>
+                        </tr>
+                        <tr>
+                            <td>41</td>
+                            <td>Anonymous Hackers (Group)</td>
+                            <td>Leakers</td>
+                            <td>Dark web vid hack; USB copies?</td>
+                            <td>Song Yiren phone, Tianyu servers</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-center mt-8 text-sm italic">Unverified from X/YouTube/Vision Times; demand FBI/UN probe. Groups represent multiple individuals for 41 total.</p>
+        </div>
+    </section>
+
+    <!-- Dark Web Leaks Section -->
+    <section id="darkweb" class="py-20 darkweb-section">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl font-serif text-center mb-12 text-pearl">Dark Web Leaks: $100K Footage & Horror</h2>
+            <p class="text-center mb-8 text-lg">Hacked from Song Yiren's phone: Livestreamed torture (Sep 8–9 villa); nail extraction, whipping shadows (thunder night); USB retrieval via abdomen cut (Sep 10 hospital). Sold $100K/view; dogs murdered on cam. FBI submission unconfirmed; echoes organ harvesting rumors.</p>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-midnight p-4 rounded-lg text-center fade-in">
+                    <h3 class="font-semibold mb-2">Livestream Clips</h3>
+                    <p>Yellow-lit window shadows: Hanging, screams. Parallels "Puppets and Flesh" exhibit.</p>
+                </div>
+                <div class="bg-midnight p-4 rounded-lg text-center fade-in">
+                    <h3 class="font-semibold mb-2">Surgery Vid</h3>
+                    <p>Bulgari Hotel: Knife to stomach for USB; injection marks, skin under nails.</p>
+                </div>
+                <div class="bg-midnight p-4 rounded-lg text-center fade-in md:col-span-2">
+                    <h3 class="font-semibold mb-2">Dog Murder</h3>
+                    <p>Fuli/Huotui killed pre-Yu; Wang Yucen lie. "Retribution fast" whispers.</p>
+                </div>
+            </div>
+            <p class="text-center mt-8 text-sm italic">Viewer warning: Demons in human form (X leaks). Sources: Rotten Mango, Vision Times.</p>
+        </div>
+    </section>
+
+    <!-- Injuries Deep Dive Section -->
+    <section id="injuries" class="py-20 bg-pearl">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl font-serif text-center mb-12 text-midnight">Injuries: Forensic Deep Dive</h2>
+            <p class="text-center mb-8 text-lg">Alleged Beijing Shengtang autopsy (Sep 14): 7+ bruises, multi-stage trauma (not single fall). Blunt force (punching/teeth loss), sexual assault (genital tears), pre-death surgery (abdomen). Cloudy eyes (strangulation?); skin under nails (fightback). Inconsistent w/ accident; suggests 4–29 days torture.</p>
+            <table class="injuries-table bg-white shadow-md rounded-lg overflow-hidden mx-auto fade-in">
+                <thead class="bg-crimson text-pearl">
+                    <tr>
+                        <th>Injury</th>
+                        <th>Description</th>
+                        <th>Cause (Alleged)</th>
+                        <th>Timeline</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm">
+                    <tr>
+                        <td>Scalp Trauma</td>
+                        <td>Lacerations from pulling/tugging</td>
+                        <td>Blunt force/hair ripping</td>
+                        <td>Early (Aug/Sep 8)</td>
+                    </tr>
+                    <tr class="bg-gray-50">
+                        <td>Dental</td>
+                        <td>All but 1 bottom teeth lost; 3cm lip cut</td>
+                        <td>Punching/extraction (nail pullers)</td>
+                        <td>Sep 9–10</td>
+                    </tr>
+                    <tr>
+                        <td>Facial</td>
+                        <td>Broken nose bridge; ear canal blood; cloudy pale eyes</td>
+                        <td>Beating/strangulation</td>
+                        <td>Throughout</td>
+                    </tr>
+                    <tr class="bg-gray-50">
+                        <td>Chest/Torso</td>
+                        <td>Ribs 3–6 fractured (bilateral); bilateral hemothorax; heart fluid; 7.5cm cut</td>
+                        <td>Kicks/whipping; surgery</td>
+                        <td>Sep 10</td>
+                    </tr>
+                    <tr>
+                        <td>Abdomen/Internal</td>
+                        <td>Liver lacerations; internal bleeding; suspicious substance; injection marks</td>
+                        <td>Knife cut for USB; drugs</td>
+                        <td>Sep 10</td>
+                    </tr>
+                    <tr class="bg-gray-50">
+                        <td>Genital</td>
+                        <td>5cm anal tear/sphincter rupture; "exterior lower parts absent"</td>
+                        <td>Sexual assault</td>
+                        <td>Sep 8–11</td>
+                    </tr>
+                    <tr>
+                        <td>Other</td>
+                        <td>Skin under nails (fightback); thigh broken (rigor); no leg fractures from fall</td>
+                        <td>Struggle; staging</td>
+                        <td>Final hours</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="text-center mt-8 text-sm italic">Unverified screenshots; forensic experts: Multi-time injuries = prolonged abuse. Sources: Koreaboo, IBTimes, 8Days.</p>
+        </div>
+    </section>
+
+    <!-- SOS Signals Section -->
+    <section id="sos" class="py-20 sos-section">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-serif mb-12">SOS Signals: Coded Help Calls</h2>
+            <p class="text-xl mb-8">Yu's desperation: Bruises in Aug 29 Weibo (eyes concealed); "Threatened at 25" cry (pre-death recording, age/code?); final videos with gestures/bruises as SOS hand signs. "Prediction" post (20M fans, Eternal Love actor). Swallowed USB = ultimate resistance signal.</p>
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white bg-opacity-90 p-4 rounded fade-in">
+                    <h3 class="font-semibold mb-2">Weibo Photo (Aug 29)</h3>
+                    <p>Emaciated, eye bruises (makeup hide); flinch to touch = abuse signal.</p>
+                </div>
+                <div class="bg-white bg-opacity-90 p-4 rounded fade-in">
+                    <h3 class="font-semibold mb-2">"Threatened at 25"</h3>
+                    <p>Audio leak: Coded plea (age 37, but "25" = debut year/code for help?).</p>
+                </div>
+                <div class="bg-white bg-opacity-90 p-4 rounded fade-in">
+                    <h3 class="font-semibold mb-2">Gestures in Videos</h3>
+                    <p>Final clips: Hand signs (SOS Morse?); bruises as "marks of truth."</p>
+                </div>
+            </div>
+            <p class="text-lg italic">Hero's code: Endured to expose laundering. "Retribution comes fast" (X whispers).</p>
+        </div>
+    </section>
+
+    <!-- Silent SOS Hand Signs Section -->
+    <section id="hand-signs" class="py-20 bg-pearl">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl font-serif text-center mb-12 text-midnight">Silent SOS: Hand Signs When You Can't Speak</h2>
+            <p class="text-center mb-8 text-lg">Yu Menglong used subtle gestures in final videos. Learn these **universal silent signals** to help victims in captivity, trafficking, or abuse. Share widely.</p>
+            
+            <!-- Yu-Specific Subsection -->
+            <div class="mb-12 bg-crimson text-pearl p-8 rounded-xl">
+                <h3 class="text-3xl font-serif text-center mb-6">Yu Menglong's Specific SOS: The "540 Gesture"</h3>
+                <p class="text-lg mb-4">In his final livestream (Sep 2025), Yu formed "5-4-0" with fingers—interpreted as SOS or phonetic "wǒ sǐ le" ("I'm dead"). Mumbled "jiù mìng" ("help"). Fans heartbroken; signals ignored.</p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <div class="flex-1">
+                        <img src="https://i.ytimg.com/vi/-G-hpPrkSt4/maxresdefault.jpg" alt="Yu 540 Gesture" class="w-full rounded-lg shadow-lg cursor-pointer" onclick="openSignModal('yu-gesture-modal')">
+                    </div>
+                    <div class="flex-1">
+                        <iframe width="100%" height="200" src="https://www.youtube.com/embed/-G-hpPrkSt4?si=example" frameborder="0" allowfullscreen class="rounded-lg shadow-lg" title="Yu Menglong 540 Gesture Explained"></iframe>
+                    </div>
+                </div>
+                <p class="text-sm mt-4 italic">Video: "Yu Menglong Secret SOS Sign Explained" (YouTube). Click image for details.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Signal 1: SOS Palm -->
+                <div class="hand-sign-card fade-in" onclick="openSignModal('sos-palm-modal')">
+                    <img src="https://www.missingkids.org/content/dam/missingkids/posters/signal-for-help-poster.jpg" alt="SOS Palm Signal" class="hand-sign-img">
+                    <div class="hand-sign-label">SOS PALM (Global)</div>
+                    <div class="p-4 text-sm">
+                        <p><strong>How:</strong> Palm forward, tuck thumb, trap with fingers.</p>
+                        <p><strong>Meaning:</strong> "I need help urgently."</p>
+                    </div>
+                </div>
+
+                <!-- Signal 2: Thumb Down -->
+                <div class="hand-sign-card fade-in" onclick="openSignModal('thumb-down-modal')">
+                    <img src="https://i.imgur.com/7zV3t8K.jpg" alt="Thumb Down Danger" class="hand-sign-img">
+                    <div class="hand-sign-label">THUMB DOWN</div>
+                    <div class="p-4 text-sm">
+                        <p><strong>How:</strong> Casual thumbs-down gesture.</p>
+                        <p><strong>Meaning:</strong> "I'm in danger / not safe."</p>
+                    </div>
+                </div>
+
+                <!-- Signal 3: Ear Tug -->
+                <div class="hand-sign-card fade-in" onclick="openSignModal('ear-tug-modal')">
+                    <img src="https://i.imgur.com/9kL2mNp.jpg" alt="Ear Tug Help" class="hand-sign-img">
+                    <div class="hand-sign-label">EAR TUG</div>
+                    <div class="p-4 text-sm">
+                        <p><strong>How:</strong> Pull earlobe (like "thinking").</p>
+                        <p><strong>Meaning:</strong> "Call police / I'm trapped."</p>
+                    </div>
+                </div>
+
+                <!-- Signal 4: OK Under Chin -->
+                <div class="hand-sign-card fade-in" onclick="openSignModal('ok-chin-modal')">
+                    <img src="https://i.imgur.com/QwE4rTx.jpg" alt="OK Under Chin" class="hand-sign-img">
+                    <div class="hand-sign-label">OK UNDER CHIN</div>
+                    <div class="p-4 text-sm">
+                        <p><strong>How:</strong> OK sign below chin.</p>
+                        <p><strong>Meaning:</strong> "I'm being coerced / not free."</p>
+                    </div>
+                </div>
+
+                <!-- Signal 5: Two Fingers Crossed Behind -->
+                <div class="hand-sign-card fade-in" onclick="openSignModal('cross-behind-modal')">
+                    <img src="https://i.imgur.com/XcR7vPq.jpg" alt="Crossed Fingers Behind" class="hand-sign-img">
+                    <div class="hand-sign-label">CROSS BEHIND</div>
+                    <div class="p-4 text-sm">
+                        <p><strong>How:</strong> Cross fingers behind back or leg.</p>
+                        <p><strong>Meaning:</strong> "This is a lie / I'm forced."</p>
+                    </div>
+                </div>
+
+                <!-- Signal 6: Help Me (Index + Pinky) -->
+                <div class="hand-sign-card fade-in" onclick="openSignModal('help-me-modal')">
+                    <img src="https://i.imgur.com/HmN9vZs.jpg" alt="Help Me Horns" class="hand-sign-img">
+                    <div class="hand-sign-label">HELP ME (Horns)</div>
+                    <div class="p-4 text-sm">
+                        <p><strong>How:</strong> Index + pinky up (rock sign).</p>
+                        <p><strong>Meaning:</strong> "Save me / emergency."</p>
+                    </div>
+                </div>
+
+                <!-- Signal 7: Blink 3 Times -->
+                <div class="hand-sign-card fade-in" onclick="openSignModal('blink-sos-modal')">
+                    <img src="https://i.imgur.com/LpQ8xYk.jpg" alt="Blink SOS" class="hand-sign-img">
+                    <div class="hand-sign-label">BLINK SOS</div>
+                    <div class="p-4 text-sm">
+                        <p><strong>How:</strong> Blink rapidly 3 times.</p>
+                        <p><strong>Meaning:</strong> Morse code SOS (•••---•••).</p>
+                    </div>
+                </div>
+
+                <!-- Signal 8: Mouth "Help" -->
+                <div class="hand-sign-card fade-in" onclick="openSignModal('mouth-help-modal')">
+                    <img src="https://i.imgur.com/ZxT5rWq.jpg" alt="Silent Mouth Help" class="hand-sign-img">
+                    <div class="hand-sign-label">MOUTH "HELP"</div>
+                    <div class="p-4 text-sm">
+                        <p><strong>How:</strong> Silently mouth "H-E-L-P".</p>
+                        <p><strong>Meaning:</strong> Direct plea without sound.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-crimson text-pearl p-6 rounded-lg text-center">
+                <h3 class="text-2xl font-serif mb-4">Teach These Signs — Save a Life</h3>
+                <p class="mb-4">Yu Menglong couldn't speak freely. His subtle gestures were his last cry. <strong>Recognize. React. Report.</strong></p>
+                <div class="flex justify-center space-x-4">
+                    <a href="https://www.signalforhelp.org" target="_blank" class="bg-gold text-midnight px-6 py-2 rounded-full font-bold">Official Signal for Help</a>
+                    <a href="https://www.missingkids.org" target="_blank" class="bg-pearl text-crimson px-6 py-2 rounded-full font-bold">Report a Tip</a>
+                </div>
+            </div>
+
+            <p class="text-center mt-8 text-sm italic">Images: Canadian Women’s Foundation, NCMEC, Global Anti-Trafficking Orgs. Share to educate.</p>
+        </div>
+    </section>
+
+    <!-- Evidence Gallery -->
+    <section id="evidence" class="py-20 bg-pearl">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl font-serif text-center mb-12 text-midnight">Leaked Evidence (Blurred for Sensitivity)</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="evidence-blur bg-midnight p-4 rounded-lg text-center cursor-pointer" onclick="openModal('audio-modal')">
+                    <div class="bg-gray-200 border-2 border-dashed rounded-xl h-48 mb-4 flex items-center justify-center">
+                        <span class="text-gray-500">▶️ Audio</span>
+                    </div>
+                    <p class="text-sm">Neighbor Audio (1:23) — "Don’t touch me!" + "Vomit it out!" (Mandarin w/ ENG Subs)</p>
+                </div>
+                <div class="evidence-blur bg-midnight p-4 rounded-lg text-center cursor-pointer" onclick="openModal('autopsy-modal')">
+                    <div class="bg-gray-200 border-2 border-dashed rounded-xl h-48 mb-4 flex items-center justify-center">
+                        <span class="text-gray-500">📄 PDF</span>
+                    </div>
+                    <p class="text-sm">Autopsy Report — Ribs, teeth, genital trauma</p>
+                </div>
+                <div class="evidence-blur bg-midnight p-4 rounded-lg text-center cursor-pointer" onclick="openModal('text-modal')">
+                    <div class="bg-gray-200 border-2 border-dashed rounded-xl h-48 mb-4 flex items-center justify-center">
+                        <span class="text-gray-500">📱 Text</span>
+                    </div>
+                    <p class="text-sm">Final Text to Mother — "They may kill me"</p>
+                </div>
+                <!-- New: Video Evidence -->
+                <div class="md:col-span-3 evidence-blur bg-midnight p-4 rounded-lg text-center cursor-pointer mt-6" onclick="openModal('video-modal')">
+                    <div class="bg-gray-200 border-2 border-dashed rounded-xl h-48 mb-4 flex items-center justify-center">
+                        <span class="text-gray-500">▶️ Video</span>
+                    </div>
+                    <h3 class="font-semibold text-crimson mb-2">Dark Web Leak: Torture Footage</h3>
+                    <p class="text-sm">$100K/view; hacked from Song Yiren's phone. Shows abuse of Yu & dog; no graphic disembowelment. Submitted to FBI (unconfirmed). Hover to reveal warning: Viewer discretion advised.</p>
+                </div>
+                <!-- New: Picture Evidence -->
+                <div class="md:col-span-3 evidence-blur bg-midnight p-4 rounded-lg text-center cursor-pointer mt-6" onclick="openModal('photo-modal')">
+                    <div class="bg-gray-200 border-2 border-dashed rounded-xl h-48 mb-4 flex items-center justify-center">
+                        <span class="text-gray-500">🖼️ Photo</span>
+                    </div>
+                    <h3 class="font-semibold text-gold mb-2">798 Exhibit: Bloodied Jacket/Shoes</h3>
+                    <p class="text-sm">Resembles Yu's pre-death outfit; "human tissue" displays. Parallels Qiao's "mutilated" rumors. Click to enlarge (blurred).</p>
+                </div>
+            </div>
+            <p class="text-center mt-8 text-sm italic">Hover to reveal. All materials unverified but widely circulated on X.</p>
+        </div>
+    </section>
+
+    <!-- Qiao Parallels -->
+    <section id="parallels" class="py-20 bg-slate text-pearl">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl font-serif text-center mb-12">Qiao Renliang (2016) — The Prototype</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-crimson mb-4">Qiao Renliang</h3>
+                    <p><strong>Died:</strong> Sep 16, 2016 (Age 28)</p>
+                    <p><strong>Cause:</strong> Suicide (official)</p>
+                    <p><strong>Anomalies:</strong> Wrist/neck cuts, no fall trauma, CCTV men</p>
+                    <p><strong>Closure:</strong> <24h</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-semibold text-gold mb-4">Yu Menglong</h3>
+                    <p><strong>Died:</strong> Sep 11, 2025 (Age 37)</p>
+                    <p><strong>Cause:</strong> Accident (official)</p>
+                    <p><strong>Anomalies:</strong> Torture, USB evidence, 41 suspects</p>
+                    <p><strong>Closure:</strong> <12h</p>
+                </div>
+            </div>
+            <div class="mt-12 text-center">
+                <p class="text-lg italic">"Qiao was the warning. Yu is the revolution." — <a href="https://x.com/moon_ki95" target="_blank" class="text-gold hover:underline">@moon_ki95</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Violence Claims Section -->
+    <section id="violence" class="py-20 bg-pearl">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-4xl font-serif text-center mb-12 text-midnight">Violence Evidence: Similarities in Both Cases</h2>
+            <p class="text-center mb-8 text-lg">Chilling parallels: Pre-death isolation, elite betrayal, mutilation rumors, agency cover-ups. Shared agent Du Qiang; Song Yiren lures; "delicious" posts by Cheng Qingsong on death days. Both: No independent autopsy, family gagged.</p>
+            <table class="violence-table bg-white shadow-md rounded-lg overflow-hidden mx-auto">
+                <thead class="bg-crimson text-pearl">
+                    <tr>
+                        <th>Evidence Type</th>
+                        <th>Yu Menglong (2025)</th>
+                        <th>Qiao Renliang (2016)</th>
+                        <th>Similarity</th>
+                    </tr>
+                </thead>
+                <tbody class="text-sm">
+                    <tr>
+                        <td>Pre-Death Distress</td>
+                        <td>17 blocked hospitals; bruises in Aug photo</td>
+                        <td>3-day seclusion; seen crying in car</td>
+                        <td>Emotional/physical confinement</td>
+                    </tr>
+                    <tr class="bg-gray-50">
+                        <td>Torture Signs</td>
+                        <td>Broken ribs/teeth/genitals</td>
+                        <td>Wrist/neck cuts; no fall trauma</td>
+                        <td>Pre-fall violence; staging</td>
+                    </tr>
+                    <tr>
+                        <td>Fall Anomalies</td>
+                        <td>Pried net; no leg fractures</td>
+                        <td>Blood trail to balcony</td>
+                        <td>Staged accident/suicide</td>
+                    </tr>
+                    <tr class="bg-gray-50">
+                        <td>Betrayal</td>
+                        <td>Kan Xin spy; Fan Shiqi lures</td>
+                        <td>Girlfriend broke up 3 days prior</td>
+                        <td>Close circle involvement</td>
+                    </tr>
+                    <tr>
+                        <td>Evidence Suppression</td>
+                        <td>Missing phone; censored leaks</td>
+                        <td>Deleted chats; unidentified CCTV men</td>
+                        <td>Digital erasure</td>
+                    </tr>
+                    <tr class="bg-gray-50">
+                        <td>Agency Fallout</td>
+                        <td>Tianyu stock crash; 9 deaths</td>
+                        <td>EE-Media quiet dissolution</td>
+                        <td>Pattern of silencing</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="text-center mt-8 text-sm italic">Sources: Vision Times, Economic Times, X threads.</p>
+        </div>
+    </section>
+
+    <!-- Petition & Action -->
+    <section id="petition" class="py-20 bg-gradient-to-r from-crimson to-midnight text-pearl">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-4xl font-serif mb-8">Demand Truth</h2>
+            <p class="text-xl mb-8">580,000+ have signed. Add your voice.</p>
+            <a href="https://secure.avaaz.org/campaign/en/justice_for_yu_menglong/" target="_blank" class="inline-block bg-gold text-midnight px-8 py-4 rounded-full text-lg font-medium hover:bg-yellow-400 transition transform hover:scale-105">
+                Sign the Petition Now
+            </a>
+            <div class="mt-12 grid md:grid-cols-3 gap-6 text-sm">
+                <div class="bg-pearl bg-opacity-20 p-4 rounded">
+                    <h4 class="font-semibold">Follow Updates</h4>
+                    <p><a href="https://x.com/moon_ki95" target="_blank" class="underline">@moon_ki95</a></p>
+                </div>
+                <div class="bg-pearl bg-opacity-20 p-4 rounded">
+                    <h4 class="font-semibold">Report Tips</h4>
+                    <p>Anonymous: trutharchive@proton.me</p>
+                </div>
+                <div class="bg-pearl bg-opacity-20 p-4 rounded">
+                    <h4 class="font-semibold">Support Mental Health</h4>
+                    <p>China: 12320 | Global: <a href="https://www.who.int" target="_blank" class="underline">WHO</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-midnight text-pearl py-8 text-center">
+        <p class="text-sm">This site is a fan-led archive. All leaked materials are unverified. Built with truth in mind.</p>
+        <p class="mt-2 text-xs">Hosted on <a href="https://pages.github.com" target="_blank" class="underline">GitHub Pages</a> • No tracking • Open source</p>
+    </footer>
+
+    <!-- Fade-in Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const fades = document.querySelectorAll(".fade-in");
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, { threshold: 0.1 });
+            fades.forEach(fade => observer.observe(fade));
+        });
+    </script>
+
+</body>
+</html>
